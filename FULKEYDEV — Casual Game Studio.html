@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FULKEYDEV — Casual Game Studio</title>
+  <meta name="description" content="Official website of FULKEYDEV, an independent mobile game studio crafting simple, tactile, and memorable Android games including Origami Runner." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#14182D',
+            surface: '#1E2442',
+            surfaceLight: '#252D52',
+            mint: '#00E5B0',
+            coral: '#FF5E3A',
+            muted: '#B4BCD6',
+            paperCream: '#F7F1E3',
+            paperSky: '#C8D6E5',
+            paperSage: '#A3B899',
+            paperKraft: '#D9C5A3',
+            paperCoral: '#E55039',
+            paperGold: '#F6B93B',
+            paperInk: '#2F3542'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base brand surface & subtle noise-free background */
+    body {
+      background-color: #14182D;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle glass/surface borders */
+    .brand-card {
+      background-color: #1E2442;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 176, 0.35);
+      box-shadow: 0 18px 40px -15px rgba(0, 229, 176, 0.14);
+    }
+
+    /* Soft ambient glow orbs */
+    .glow-mint {
+      background: radial-gradient(circle, rgba(0, 229, 176, 0.16) 0%, rgba(20, 24, 45, 0) 70%);
+    }
+
+    .glow-coral {
+      background: radial-gradient(circle, rgba(255, 94, 58, 0.14) 0%, rgba(20, 24, 45, 0) 70%);
+    }
+
+    /* Floating decorative animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCrane {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .crane-idle {
+      animation: floatCrane 3.2s ease-in-out infinite;
+    }
+
+    @keyframes flapPulse {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      35% { transform: translateY(-28px) scale(1.06) rotate(-14deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .crane-flap {
+      animation: flapPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Paper sparkle particle */
+    @keyframes paperBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.35) rotate(var(--rot));
+      }
+    }
+
+    .paper-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: paperBurst 0.65s ease-out forwards;
+    }
+
+    /* Tactile Papercraft inner phone canvas shadow */
+    .paper-shadow {
+      filter: drop-shadow(0 6px 8px rgba(61, 49, 42, 0.24));
+    }
+
+    /* Hash view highlight */
+    section {
+      scroll-margin-top: 84px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14182D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C355E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00E5B0;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-navy text-white antialiased selection:bg-mint/30 selection:text-white">
+
+  <!-- Decorative Global Background Ribbon Waves & Geometric Accents -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div class="glow-mint absolute -top-32 -left-32 h-[480px] w-[480px] rounded-full"></div>
+    <div class="glow-coral absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full"></div>
+
+    <!-- Flowing ribbon waves matching studio banner style -->
+    <svg class="absolute top-0 left-0 w-full h-[540px] opacity-20" viewBox="0 0 1440 540" fill="none" preserveAspectRatio="none">
+      <path d="M-80 280C180 180 340 420 620 300C900 180 1120 360 1520 140" stroke="#00E5B0" stroke-width="6" stroke-linecap="round" opacity="0.55" />
+      <path d="M-60 320C210 210 380 460 660 330C940 200 1160 390 1520 180" stroke="#FF5E3A" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+      <path d="M-40 365C260 250 420 490 710 360C1000 230 1200 420 1520 225" stroke="#00E5B0" stroke-width="2" stroke-dasharray="10 10" opacity="0.35" />
+    </svg>
+
+    <!-- Floating tiny geometric stars, diamonds & origami silhouette -->
+    <svg class="animate-float absolute top-28 right-[12%] w-6 h-6 text-coral opacity-60" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z" />
+    </svg>
+    <svg class="animate-float absolute top-[46%] left-[6%] w-5 h-5 text-mint opacity-50" style="animation-delay: 1.4s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l7 10-7 10-7-10 7-10z" />
+    </svg>
+    <svg class="animate-float absolute bottom-[22%] right-[8%] w-10 h-10 text-mint opacity-25" style="animation-delay: 0.7s;" viewBox="0 0 64 64" fill="currentColor">
+      <polygon points="8,36 30,22 24,44" />
+      <polygon points="30,22 56,14 40,34" />
+      <polygon points="30,22 40,34 24,44" opacity="0.7" />
+    </svg>
+  </div>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-surfaceLight border border-mint/40 px-5 py-2.5 text-sm font-medium text-white shadow-xl backdrop-blur-md transition-all duration-300">
+    <span class="h-2 w-2 rounded-full bg-mint"></span>
+    <span id="toast-message">Official site URL copied!</span>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-navy/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Emblem + Wordmark -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-surface border border-white/10 group-hover:border-mint/50 transition-colors">
+          <!-- Custom Inline SVG Logo Emblem: Controller + Vertical Key + Outstretched Wings -->
+          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FULKEYDEV emblem">
+            <!-- Outstretched wings -->
+            <path d="M18 35C11 33 7 29 5 24C10 26 14 27 19 27" stroke="#00E5B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M46 35C53 33 57 29 59 24C54 26 50 27 45 27" stroke="#00E5B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Minimalist game controller top -->
+            <path d="M22 15H42C46.5 15 50 18.5 50.8 23L51.5 27.5C52 31 49.2 34 45.8 34C43.5 34 41.5 32.8 40.3 31L39 29H25L23.7 31C22.5 32.8 20.5 34 18.2 34C14.8 34 12 31 12.5 27.5L13.2 23C14 18.5 17.5 15 22 15Z" fill="#1E2442" stroke="#00E5B0" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- D-Pad -->
+            <path d="M21 21.5V26.5M18.5 24H23.5" stroke="#00E5B0" stroke-width="2" stroke-linecap="round" />
+            <!-- Action Buttons -->
+            <circle cx="42.5" cy="22" r="1.6" fill="#FF5E3A" />
+            <circle cx="45.5" cy="25" r="1.6" fill="#00E5B0" />
+            <!-- Coral controller underline accent -->
+            <path d="M25 29H39" stroke="#FF5E3A" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Vertical Key silhouette emerging below -->
+            <path d="M29.5 31V53L32 56L34.5 53V31" fill="#00E5B0" />
+            <path d="M29.5 31H31.8V54.5L29.5 52.2V31Z" fill="#FF5E3A" />
+            <!-- Key teeth -->
+            <rect x="34.5" y="42" width="5" height="2.6" rx="1" fill="#00E5B0" />
+            <rect x="34.5" y="47" width="4" height="2.6" rx="1" fill="#00E5B0" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">FULKEY<span class="text-mint">DEV</span></span>
+          <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Casual Game Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted hover:text-white hover:bg-white/5 transition-colors">Home</a>
+        <a href="#games" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted hover:text-white hover:bg-white/5 transition-colors">Games</a>
+        <a href="#about" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted hover:text-white hover:bg-white/5 transition-colors">About</a>
+        <a href="#privacy-policy" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted hover:text-white hover:bg-white/5 transition-colors">Privacy Policy</a>
+        <a href="#contact" class="nav-link ml-2 rounded-xl bg-mint px-4 py-2 text-sm font-bold text-navy hover:bg-mint/90 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" class="inline-flex md:hidden items-center justify-center rounded-xl p-2.5 text-muted hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+        <svg id="icon-open" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-navy/95 px-4 pb-4 pt-2 backdrop-blur-xl">
+      <div class="flex flex-col gap-1">
+        <a href="#home" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-muted hover:bg-white/5 hover:text-white">Home</a>
+        <a href="#games" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-muted hover:bg-white/5 hover:text-white">Games</a>
+        <a href="#about" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-muted hover:bg-white/5 hover:text-white">About</a>
+        <a href="#privacy-policy" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-muted hover:bg-white/5 hover:text-white">Privacy Policy</a>
+        <a href="#contact" class="mobile-nav-link mt-1 rounded-xl bg-mint px-4 py-3 text-center text-sm font-bold text-navy">Contact & Publisher Info</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. HERO SECTION (#home) -->
+    <section id="home" class="py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-mint">
+            <span class="h-2 w-2 rounded-full bg-coral"></span>
+            Independent Mobile Game Studio
+          </div>
+
+          <h1 class="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Simple, Tactile &amp; <span class="text-mint">Memorable</span> Mobile Games
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            FULKEYDEV crafts lightweight, accessible Android games designed for players worldwide—minimal text, crisp controls, and distinctive handcrafted art.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#games" class="inline-flex items-center gap-2 rounded-2xl bg-mint px-6 py-3.5 text-sm font-bold text-navy shadow-lg shadow-mint/20 hover:bg-mint/90 transition-all">
+              <span>Explore Origami Runner</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#privacy-policy" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:border-coral/60 hover:bg-coral/10 transition-all">
+              <span>Privacy Policy</span>
+            </a>
+          </div>
+
+          <!-- Quick Studio Meta -->
+          <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/[0.08] pt-6 text-xs text-muted sm:text-sm">
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-2 w-2 rounded-full bg-mint"></span>
+              <span>One-Tap Android Experiences</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-2 w-2 rounded-full bg-coral"></span>
+              <span>Global Icon-Driven UI</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-2 w-2 rounded-full bg-white/60"></span>
+              <span>Lightweight &amp; Responsive</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Tactile Papercraft Crane Card -->
+        <div class="lg:col-span-5">
+          <div class="brand-card relative overflow-hidden rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <div class="mb-3 flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-coral"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-paperGold"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-mint"></span>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Tactile Preview</span>
+            </div>
+
+            <!-- Interactive Papercraft Stage (Cream / Sky / Sage / Kraft / Coral / Gold) -->
+            <div id="hero-crane-stage" role="button" tabindex="0" aria-label="Tap to flap the origami crane" class="relative h-72 w-full cursor-pointer select-none overflow-hidden rounded-2xl bg-paperCream focus:outline-none focus:ring-2 focus:ring-mint sm:h-80">
+              <!-- Sky & Mountain Parallax Layers -->
+              <svg class="absolute inset-x-0 bottom-12 w-full h-40" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Far Sky Blue Hills -->
+                <path d="M0 110 L65 55 L145 100 L235 42 L320 96 L400 62 L400 160 L0 160 Z" fill="#C8D6E5" />
+                <!-- Mid Sage Green Hills -->
+                <path d="M0 132 L85 88 L175 124 L270 78 L360 118 L400 98 L400 160 L0 160 Z" fill="#A3B899" />
+              </svg>
+
+              <!-- Floating Paper Stars -->
+              <svg class="absolute top-6 left-7 w-5 h-5 text-paperGold paper-shadow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12,2 15,9 22,9 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9 9,9" />
+              </svg>
+              <svg class="absolute top-12 right-9 w-4 h-4 text-paperGold paper-shadow opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12,2 15,9 22,9 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9 9,9" />
+              </svg>
+
+              <!-- Interactive Origami Crane SVG -->
+              <div id="hero-crane" class="crane-idle absolute left-1/2 top-1/2 -ml-14 -mt-14 h-28 w-28 paper-shadow">
+                <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Back Wing -->
+                  <polygon points="56,64 26,28 74,46" fill="#E55039" />
+                  <!-- Tail -->
+                  <polygon points="16,50 48,68 38,76" fill="#FFFDF9" />
+                  <!-- Body -->
+                  <polygon points="38,76 56,54 88,64 60,86" fill="#F7F1E3" />
+                  <!-- Neck & Head -->
+                  <polygon points="74,60 98,36 106,44 88,64" fill="#FFFDF9" />
+                  <polygon points="98,36 116,40 106,44" fill="#E55039" />
+                  <!-- Front Wing -->
+                  <polygon points="52,66 42,22 86,58" fill="#FFFDF9" />
+                  <polygon points="52,66 64,40 86,58" fill="#E55039" opacity="0.22" />
+                </svg>
+              </div>
+
+              <!-- Kraft Ground Strip with stitched edge -->
+              <div class="absolute inset-x-0 bottom-0 h-14 bg-paperKraft border-t-2 border-dashed border-[#A89270]"></div>
+
+              <!-- Particle Container -->
+              <div id="hero-particles" class="pointer-events-none absolute inset-0"></div>
+
+              <!-- Subtle Tap Hint -->
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-paperInk/85 px-4 py-1 text-xs font-semibold text-paperCream shadow-sm">
+                Tap crane to flap &bull; Flaps: <span id="hero-flap-count">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED GAME SECTION (#games) -->
+    <section id="games" class="py-16 sm:py-20 border-t border-white/[0.08]">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-mint">Featured Release</span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Origami Runner</h2>
+          <p class="mt-2 max-w-2xl text-muted">
+            One-Tap Timing &bull; Endless Reflex Runner &bull; <span class="text-white/90 font-medium">Tactile Papercraft</span> World
+          </p>
+        </div>
+        <div class="inline-flex w-fit items-center gap-2 rounded-xl border border-white/10 bg-surface px-4 py-2 text-xs font-mono text-mint">
+          <span>Package ID:</span>
+          <span class="text-white">com.origamirunner.app</span>
+        </div>
+      </div>
+
+      <!-- Showcase Grid: Phone Mini Teaser + Features -->
+      <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Live Mini "Tap to Flap" Phone-Style Teaser -->
+        <div class="lg:col-span-5">
+          <div class="brand-card rounded-[2rem] p-4 shadow-2xl">
+            <div class="mx-auto mb-3 h-1.5 w-16 rounded-full bg-white/15"></div>
+            <div class="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-paperCream">
+              <canvas id="mini-game-canvas" class="block h-80 w-full cursor-pointer touch-manipulation"></canvas>
+
+              <!-- Minimal Overlay HUD -->
+              <div class="pointer-events-none absolute top-3 left-4 right-4 flex items-center justify-between">
+                <div class="rounded-full bg-paperInk/80 px-3 py-1 text-xs font-bold text-paperCream">
+                  SCORE <span id="mini-score" class="text-paperGold ml-1">0</span>
+                </div>
+                <div class="rounded-full bg-paperInk/80 px-3 py-1 text-xs font-bold text-paperCream">
+                  BEST <span id="mini-best" class="text-mint ml-1">0</span>
+                </div>
+              </div>
+
+              <!-- Start / Game Over Prompt -->
+              <div id="mini-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-paperCream/75 p-4 text-center backdrop-blur-[2px]">
+                <div class="rounded-2xl bg-paperInk px-5 py-4 text-paperCream shadow-xl">
+                  <p id="mini-overlay-title" class="font-display text-lg font-extrabold text-paperGold">Tap to Flap</p>
+                  <p id="mini-overlay-sub" class="mt-1 text-xs text-paperSky">Guide the origami crane through paper folds.</p>
+                  <button id="mini-start-btn" type="button" class="mt-3 rounded-xl bg-paperCoral px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:opacity-90 transition-opacity">
+                    Play Teaser
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 text-center text-xs text-muted">
+              Click, tap, or press <kbd class="rounded bg-white/10 px-1.5 py-0.5 text-white">Space</kbd> inside the frame to feel the one-tap timing concept.
+            </p>
+          </div>
+        </div>
+
+        <!-- Core Features + Store Availability Strip -->
+        <div class="flex flex-col justify-between gap-6 lg:col-span-7">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <!-- Feature 1 -->
+            <div class="brand-card brand-card-hover rounded-2xl p-5">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-mint/15 text-mint">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+                </svg>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">One-Tap Timing Controls</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Instant, responsive single-tap gameplay. Hit the center of each gap to trigger Perfect Timing combos.
+              </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="brand-card brand-card-hover rounded-2xl p-5">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-coral/15 text-coral">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 6-8 12L4 9l8-6z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">Tactile Papercraft World</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Layered matte paper cutouts with soft shadows, origami stars, wax seal shields, and fluttering paper scraps.
+              </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="brand-card brand-card-hover rounded-2xl p-5">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-mint/15 text-mint">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">4 Dynamic Biomes</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Journey seamlessly through Morning Meadow, Afternoon Breeze, Sunset Origami, and Twilight Lantern.
+              </p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="brand-card brand-card-hover rounded-2xl p-5">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-coral/15 text-coral">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-base font-bold text-white">Relaxing ASMR Paper &amp; Kalimba Audio</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                Gentle paper folds, wooden chimes, and a calming kalimba loop crafted for short breaks or late-night sessions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Store Availability Rollout Strip -->
+          <div class="brand-card rounded-2xl p-5">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-muted">Android Store Rollout Status</p>
+            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <!-- Uptodown -->
+              <div class="rounded-xl border border-mint/35 bg-mint/10 p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-sm font-bold text-white">Uptodown</span>
+                  <span class="h-2 w-2 rounded-full bg-mint"></span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-mint">Primary Release</p>
+                <p class="mt-0.5 text-[11px] text-muted">Coming Soon / Review Phase</p>
+              </div>
+
+              <!-- Samsung Galaxy Store -->
+              <div class="rounded-xl border border-white/10 bg-navy/60 p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-sm font-bold text-white">Samsung Galaxy Store</span>
+                  <span class="h-2 w-2 rounded-full bg-coral"></span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-coral">Planned</p>
+                <p class="mt-0.5 text-[11px] text-muted">Rollout Phase 2</p>
+              </div>
+
+              <!-- Huawei AppGallery -->
+              <div class="rounded-xl border border-white/10 bg-navy/60 p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-sm font-bold text-white">Huawei AppGallery</span>
+                  <span class="h-2 w-2 rounded-full bg-coral"></span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-coral">Planned</p>
+                <p class="mt-0.5 text-[11px] text-muted">Rollout Phase 3</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT FULKEYDEV SECTION (#about) -->
+    <section id="about" class="py-16 sm:py-20 border-t border-white/[0.08]">
+      <div class="mx-auto max-w-4xl text-center">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">About Our Studio</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Crafted for Everyday Play</h2>
+        <p class="mt-6 text-base leading-relaxed text-muted sm:text-lg">
+          We are an independent mobile game studio crafting simple, tactile, and visually distinctive Android games for players worldwide. Our focus is on accessible one-tap experiences that require minimal text, combining charming handcrafted art styles with responsive gameplay and relaxing audio. Starting with our tactile papercraft title, Origami Runner, we aim to bring fresh, memorable worlds to everyday play sessions, whether you have two minutes on a commute or want to chase a new high score at home. We regularly polish performance, listen to player feedback, and keep our games lightweight and enjoyable across a wide range of Android devices.
+        </p>
+      </div>
+
+      <!-- 3 Studio Pillars -->
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="brand-card brand-card-hover rounded-2xl p-6 text-center">
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-mint/15 text-mint">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">Global Accessibility</h3>
+          <p class="mt-2 text-sm text-muted">Icon-driven minimal UI that anyone can pick up and enjoy without language barriers.</p>
+        </div>
+
+        <div class="brand-card brand-card-hover rounded-2xl p-6 text-center">
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/15 text-coral">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">Lightweight Performance</h3>
+          <p class="mt-2 text-sm text-muted">Smooth 60 FPS gameplay tuned to run cleanly across a wide range of Android devices.</p>
+        </div>
+
+        <div class="brand-card brand-card-hover rounded-2xl p-6 text-center">
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-mint/15 text-mint">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">Handcrafted Style</h3>
+          <p class="mt-2 text-sm text-muted">Distinctive art direction and soothing sound design that stand out from generic arcade clones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRIVACY POLICY SECTION / VIEW (#privacy-policy) -->
+    <section id="privacy-policy" class="py-16 sm:py-20 border-t border-white/[0.08]">
+      <div class="brand-card rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-mint">Legal &amp; Compliance</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Privacy Policy</h2>
+            <p class="mt-1 text-sm text-muted">
+              FULKEYDEV &mdash; Origami Runner (<span class="font-mono text-white/90">com.origamirunner.app</span>) &bull; Effective Date: December 2026
+            </p>
+          </div>
+          <a href="#home" class="inline-flex w-fit items-center gap-2 rounded-xl border border-white/10 bg-navy/60 px-4 py-2 text-xs font-semibold text-muted hover:text-white hover:border-mint/40 transition-colors">
+            &uarr; Back to Top
+          </a>
+        </div>
+
+        <div class="mt-8 space-y-7 text-sm leading-relaxed text-muted sm:text-[15px]">
+          <div>
+            <h3 class="font-display text-base font-bold text-white">1. Overview</h3>
+            <p class="mt-2">
+              This Privacy Policy explains how FULKEYDEV (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) handles information when you play our Android mobile game, <strong class="text-white">Origami Runner</strong> (package ID <span class="font-mono text-white/90">com.origamirunner.app</span>). We are committed to respecting your privacy and keeping our games lightweight and transparent.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">2. No Direct Collection of Personal Account Data</h3>
+            <p class="mt-2">
+              Origami Runner does <strong class="text-white">not</strong> require you to create an account, sign in, or submit personal details such as your name, home address, or phone number to FULKEYDEV. Game progress&mdash;including high scores, collected stars, unlocked origami skins, and audio preferences&mdash;is stored locally on your device.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">3. Third-Party Advertising (Appodeal SDK)</h3>
+            <p class="mt-2">
+              To support ongoing development and keep Origami Runner free to play, we integrate the <strong class="text-white">Appodeal SDK</strong> as our advertising mediation platform to serve <strong class="text-white">interstitial</strong> and optional <strong class="text-white">rewarded video</strong> advertisements. Google AdMob integration is disabled in this application.
+            </p>
+            <p class="mt-2">
+              In order to deliver, measure, and personalize advertisements where permitted by law, Appodeal and its integrated third-party advertising partners may automatically collect or process technical information such as device identifiers (e.g., Android Advertising ID), IP address, coarse (non-precise) location, device model, operating system version, and ad interaction metrics. Any such processing is governed by Appodeal&rsquo;s and its respective advertising partners&rsquo; privacy policies and applicable user consent settings.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">4. Privacy Consent (GDPR &amp; CCPA)</h3>
+            <p class="mt-2">
+              For players located in regions with privacy regulations such as the European Economic Area (GDPR), the United Kingdom, or California (CCPA/CPRA), Origami Runner utilizes the Appodeal consent dialog to request and manage your advertising privacy preferences prior to serving personalized ads. You may also reset or limit ad tracking at any time through your Android device settings.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">5. General Audience &amp; Children&rsquo;s Privacy</h3>
+            <p class="mt-2">
+              Origami Runner is designed for a general audience and is not directed primarily to children under the age of 13. We do not knowingly collect personal information directly from children. If a parent or guardian believes that a child has provided personal data through a third-party service within the app, please contact us through our official developer profile so the matter can be addressed promptly.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">6. Data Security &amp; Retention</h3>
+            <p class="mt-2">
+              Because we do not operate user-account servers for Origami Runner, local game data remains on your device until you clear the app&rsquo;s storage or uninstall the game. Technical data processed by Appodeal or its mediation partners is retained and protected according to those providers&rsquo; respective security and retention standards.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">7. Updates to This Policy</h3>
+            <p class="mt-2">
+              We may update this Privacy Policy from time to time as we introduce new features, release updates, or expand to additional app stores. Any revisions will be posted directly on this page with an updated effective date.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-white">8. Contact Information</h3>
+            <p class="mt-2">
+              If you have any questions or feedback regarding this Privacy Policy or Origami Runner, please reach out to FULKEYDEV via our official developer profile on the supported app stores where our games are distributed (Uptodown, Samsung Galaxy Store, and Huawei AppGallery).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & PUBLISHER INFO (#contact) -->
+    <section id="contact" class="py-16 sm:py-20 border-t border-white/[0.08]">
+      <div class="brand-card rounded-3xl p-6 sm:p-10">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Publisher Profile</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">FULKEYDEV Official Info</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Verified studio profile details for Android app store listings, player support, and compliance verification.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/[0.08] bg-navy/60 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Developer Name</p>
+                <p class="mt-1 font-display text-base font-bold text-white">FULKEYDEV</p>
+              </div>
+              <div class="rounded-2xl border border-white/[0.08] bg-navy/60 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Category</p>
+                <p class="mt-1 font-display text-base font-bold text-white">Casual Mobile Games</p>
+              </div>
+              <div class="rounded-2xl border border-white/[0.08] bg-navy/60 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Primary Title</p>
+                <p class="mt-1 font-display text-base font-bold text-mint">Origami Runner</p>
+                <p class="font-mono text-xs text-muted">com.origamirunner.app</p>
+              </div>
+              <div class="rounded-2xl border border-white/[0.08] bg-navy/60 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Distribution</p>
+                <p class="mt-1 text-sm font-semibold text-white">Uptodown, Samsung Galaxy Store, Huawei AppGallery</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-white/10 bg-navy/70 p-6">
+              <h3 class="font-display text-lg font-bold text-white">Quick Links</h3>
+              <p class="mt-1 text-xs text-muted">Jump directly to any section or copy this official site URL.</p>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a href="#home" class="rounded-xl border border-white/10 bg-surface px-3.5 py-2 text-xs font-semibold text-white hover:border-mint/50 transition-colors">Home</a>
+                <a href="#games" class="rounded-xl border border-white/10 bg-surface px-3.5 py-2 text-xs font-semibold text-white hover:border-mint/50 transition-colors">Games</a>
+                <a href="#about" class="rounded-xl border border-white/10 bg-surface px-3.5 py-2 text-xs font-semibold text-white hover:border-mint/50 transition-colors">About</a>
+                <a href="#privacy-policy" class="rounded-xl border border-white/10 bg-surface px-3.5 py-2 text-xs font-semibold text-white hover:border-mint/50 transition-colors">Privacy Policy</a>
+              </div>
+
+              <button id="copy-url-btn" type="button" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-mint px-4 py-3 text-sm font-bold text-navy hover:bg-mint/90 transition-colors">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Official Site URL</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-white/[0.08] bg-navy/80">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <p class="text-sm text-muted">&copy; 2026 <span class="font-semibold text-white">FULKEYDEV</span> &mdash; Casual Game Studio. All rights reserved.</p>
+      <div class="flex items-center gap-5 text-xs font-medium text-muted">
+        <a href="#games" class="hover:text-mint transition-colors">Origami Runner</a>
+        <a href="#privacy-policy" class="hover:text-mint transition-colors">Privacy Policy</a>
+        <a href="#contact" class="hover:text-mint transition-colors">Publisher Info</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMenuOpen(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          setMenuOpen(isHidden);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      // 2. Copy Official Site URL (iframe-safe using document.execCommand)
+      const copyUrlBtn = document.getElementById('copy-url-btn');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      if (copyUrlBtn) {
+        copyUrlBtn.addEventListener('click', () => {
+          const url = window.location.href.split('#')[0];
+          const tempInput = document.createElement('input');
+          tempInput.value = url;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Official site URL copied!');
+          } catch (err) {
+            showToast('Unable to copy URL in this browser.');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // 3. Hero Interactive Tactile Papercraft Crane
+      const heroStage = document.getElementById('hero-crane-stage');
+      const heroCrane = document.getElementById('hero-crane');
+      const heroParticles = document.getElementById('hero-particles');
+      const heroFlapCount = document.getElementById('hero-flap-count');
+      const paperColors = ['#FFFDF9', '#E55039', '#F6B93B', '#A3B899', '#C8D6E5'];
+      let flaps = 0;
+
+      function spawnHeroSparkles() {
+        const rect = heroStage.getBoundingClientRect();
+        const cx = rect.width * 0.5;
+        const cy = rect.height * 0.5;
+
+        for (let i = 0; i < 12; i++) {
+          const p = document.createElement('span');
+          p.className = 'paper-particle';
+          const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+          const dist = 36 + Math.random() * 58;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist;
+          const rot = Math.floor(Math.random() * 360) - 180;
+          const size = 6 + Math.random() * 6;
+          const color = paperColors[i % paperColors.length];
+
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.backgroundColor = color;
+          p.style.clipPath = i % 2 === 0 ? 'polygon(50% 0%, 100% 100%, 0% 100%)' : 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+          p.style.setProperty('--tx', tx + 'px');
+          p.style.setProperty('--ty', ty + 'px');
+          p.style.setProperty('--rot', rot + 'deg');
+
+          heroParticles.appendChild(p);
+          setTimeout(() => p.remove(), 680);
+        }
+      }
+
+      function triggerHeroFlap() {
+        flaps += 1;
+        heroFlapCount.textContent = String(flaps);
+        heroCrane.classList.remove('crane-flap', 'crane-idle');
+        void heroCrane.offsetWidth; // trigger reflow
+        heroCrane.classList.add('crane-flap');
+        spawnHeroSparkles();
+        setTimeout(() => {
+          heroCrane.classList.remove('crane-flap');
+          heroCrane.classList.add('crane-idle');
+        }, 460);
+      }
+
+      if (heroStage) {
+        heroStage.addEventListener('click', triggerHeroFlap);
+        heroStage.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            triggerHeroFlap();
+          }
+        });
+      }
+
+      // 4. Mini "Tap to Flap" Origami Runner Teaser Canvas
+      const canvas = document.getElementById('mini-game-canvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('mini-score');
+      const bestEl = document.getElementById('mini-best');
+      const overlay = document.getElementById('mini-overlay');
+      const overlayTitle = document.getElementById('mini-overlay-title');
+      const overlaySub = document.getElementById('mini-overlay-sub');
+      const startBtn = document.getElementById('mini-start-btn');
+
+      let cw = 320;
+      let ch = 320;
+      let gameState = 'menu'; // 'menu' | 'playing' | 'gameover'
+      let score = 0;
+      let best = 0;
+
+      try {
+        best = Number(localStorage.getItem('fulkeydev_teaser_best') || 0);
+      } catch (e) {
+        best = 0;
+      }
+      bestEl.textContent = String(best);
+
+      const player = { x: 76, y: 150, vy: 0, r: 12 };
+      const groundH = 42;
+      let obstacles = [];
+      let particles = [];
+      let scrollX = 0;
+      let frameCount = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.max(240, rect.width);
+        ch = Math.max(260, rect.height);
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnMiniParticles(x, y, count, palette) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 4.2,
+            vy: (Math.random() - 0.5) * 4.2 - 1,
+            size: 4 + Math.random() * 4,
+            color: palette[i % palette.length],
+            life: 1
+          });
+        }
+      }
+
+      function startMiniGame() {
+        score = 0;
+        scoreEl.textContent = '0';
+        player.y = (ch - groundH) * 0.45;
+        player.vy = -4.2;
+        obstacles = [];
+        particles = [];
+        frameCount = 0;
+        gameState = 'playing';
+        overlay.classList.add('hidden');
+      }
+
+      function endMiniGame() {
+        if (gameState === 'gameover') return;
+        gameState = 'gameover';
+        spawnMiniParticles(player.x, player.y, 14, ['#FFFDF9', '#E55039', '#F6B93B', '#2F3542']);
+        if (score > best) {
+          best = score;
+          bestEl.textContent = String(best);
+          try {
+            localStorage.setItem('fulkeydev_teaser_best', String(best));
+          } catch (e) {}
+        }
+        overlayTitle.textContent = 'Paper Crumpled!';
+        overlaySub.textContent = 'Score: ' + score + ' — Tap to fly again.';
+        startBtn.textContent = 'Retry';
+        overlay.classList.remove('hidden');
+      }
+
+      function flapMiniPlayer() {
+        if (gameState === 'playing') {
+          player.vy = -5.6;
+          spawnMiniParticles(player.x - 8, player.y + 4, 5, ['#FFFDF9', '#C8D6E5', '#F6B93B']);
+        } else {
+          startMiniGame();
+        }
+      }
+
+      function drawBackground() {
+        // Warm cream sky
+        ctx.fillStyle = '#F7F1E3';
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Far Sky Blue hills
+        ctx.fillStyle = '#C8D6E5';
+        const farOffset = (scrollX * 0.2) % 240;
+        ctx.beginPath();
+        ctx.moveTo(0, ch - groundH);
+        for (let x = -farOffset; x <= cw + 240; x += 120) {
+          ctx.lineTo(x + 60, ch - groundH - 86);
+          ctx.lineTo(x + 120, ch - groundH - 28);
+        }
+        ctx.lineTo(cw, ch - groundH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Mid Sage Green hills
+        ctx.fillStyle = '#A3B899';
+        const midOffset = (scrollX * 0.45) % 200;
+        ctx.beginPath();
+        ctx.moveTo(0, ch - groundH);
+        for (let x = -midOffset; x <= cw + 200; x += 100) {
+          ctx.lineTo(x + 50, ch - groundH - 46);
+          ctx.lineTo(x + 100, ch - groundH - 10);
+        }
+        ctx.lineTo(cw, ch - groundH);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawGround() {
+        ctx.fillStyle = '#D9C5A3';
+        ctx.fillRect(0, ch - groundH, cw, groundH);
+        ctx.strokeStyle = '#A89270';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(0, ch - groundH + 1);
+        ctx.lineTo(cw, ch - groundH + 1);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function drawObstacles() {
+        obstacles.forEach((ob) => {
+          // Soft shadow
+          ctx.fillStyle = 'rgba(61,49,42,0.16)';
+          ctx.fillRect(ob.x + 4, 0, ob.w, ob.gapY);
+          ctx.fillRect(ob.x + 4, ob.gapY + ob.gapH, ob.w, ch - groundH - (ob.gapY + ob.gapH));
+
+          // Top obstacle
+          ctx.fillStyle = '#2F3542';
+          ctx.fillRect(ob.x, 0, ob.w, ob.gapY);
+          ctx.fillStyle = '#B33939';
+          ctx.fillRect(ob.x, ob.gapY - 10, ob.w, 10);
+
+          // Bottom obstacle
+          const by = ob.gapY + ob.gapH;
+          ctx.fillStyle = '#2F3542';
+          ctx.fillRect(ob.x, by, ob.w, ch - groundH - by);
+          ctx.fillStyle = '#B33939';
+          ctx.fillRect(ob.x, by, ob.w, 10);
+        });
+      }
+
+      function drawPlayer() {
+        ctx.save();
+        ctx.translate(player.x, player.y);
+        const tilt = Math.max(-0.45, Math.min(0.65, player.vy * 0.08));
+        ctx.rotate(tilt);
+
+        // Shadow
+        ctx.fillStyle = 'rgba(61,49,42,0.22)';
+        ctx.beginPath();
+        ctx.moveTo(-14, 6);
+        ctx.lineTo(18, 2);
+        ctx.lineTo(-4, 14);
+        ctx.closePath();
+        ctx.fill();
+
+        // Origami body
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath();
+        ctx.moveTo(-16, 2);
+        ctx.lineTo(16, -2);
+        ctx.lineTo(-4, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Coral wing accent
+        ctx.fillStyle = '#E55039';
+        ctx.beginPath();
+        ctx.moveTo(-4, 0);
+        ctx.lineTo(-10, -16);
+        ctx.lineTo(8, -2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawParticles() {
+        particles.forEach((p) => {
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      function updateAndRender() {
+        if (gameState === 'playing') {
+          frameCount++;
+          scrollX += 2.2;
+          player.vy += 0.28;
+          player.y += player.vy;
+
+          if (frameCount % 95 === 0) {
+            const gapH = 98;
+            const minTop = 36;
+            const maxTop = Math.max(minTop + 20, ch - groundH - gapH - 36);
+            const gapY = minTop + Math.random() * (maxTop - minTop);
+            obstacles.push({ x: cw + 20, w: 34, gapY, gapH, passed: false });
+          }
+
+          obstacles.forEach((ob) => {
+            ob.x -= 2.2;
+            if (!ob.passed && ob.x + ob.w < player.x) {
+              ob.passed = true;
+              score += 1;
+              scoreEl.textContent = String(score);
+              spawnMiniParticles(player.x + 8, player.y, 6, ['#F6B93B', '#FFFDF9']);
+            }
+            // Collision check (slightly forgiving hitbox)
+            if (
+              player.x + player.r * 0.7 > ob.x &&
+              player.x - player.r * 0.7 < ob.x + ob.w &&
+              (player.y - player.r * 0.7 < ob.gapY || player.y + player.r * 0.7 > ob.gapY + ob.gapH)
+            ) {
+              endMiniGame();
+            }
+          });
+
+          obstacles = obstacles.filter((ob) => ob.x + ob.w > -20);
+
+          if (player.y + player.r > ch - groundH || player.y - player.r < 0) {
+            endMiniGame();
+          }
+        } else {
+          scrollX += 0.8;
+          player.y = (ch - groundH) * 0.45 + Math.sin(Date.now() * 0.004) * 8;
+        }
+
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.life -= 0.03;
+        });
+        particles = particles.filter((p) => p.life > 0);
+
+        drawBackground();
+        drawObstacles();
+        drawGround();
+        drawPlayer();
+        drawParticles();
+
+        requestAnimationFrame(updateAndRender);
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startMiniGame();
+        });
+      }
+
+      if (canvas) {
+        canvas.addEventListener('click', flapMiniPlayer);
+        canvas.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          flapMiniPlayer();
+        }, { passive: false });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && gameState === 'playing') {
+          e.preventDefault();
+          flapMiniPlayer();
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        updateAndRender();
+      });
+    })();
+  </script>
+</body>
+</html>
